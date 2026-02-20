@@ -3,7 +3,22 @@ import main.*;
 
 public static void main(String[] args) {
 
-        Portafolio portafolio = new Portafolio(10, 10, 2);
+        Portafolio portafolio;
+
+        File archivo = new File("portafolio.txt");
+
+        if (archivo.exists() && archivo.length() > 0) {
+                portafolio = PersistenciaLectura.leer("portafolio.txt");
+
+                if (portafolio == null) {
+                        portafolio = new Portafolio(10, 10, 2);
+                }
+
+                IO.println("Datos cargados automáticamente.");
+        } else {
+                portafolio = new Portafolio(10, 10, 2);
+                IO.println("No hay datos previos. Se creó un portafolio nuevo.");
+        }
 
         Scanner sc = new Scanner(System.in);
         int opcion = -1;
@@ -74,6 +89,10 @@ public static void main(String[] args) {
                                 String nombreProducto = sc.nextLine();
                                 IO.println("Precio:");
                                 double precioProducto = sc.nextDouble();
+                                if (precioProducto < 0) {
+                                        IO.println("Precio no puede ser negativo. Operación cancelada.");
+                                        break;
+                                }
                                 IO.println("Stock:");
                                 int stockProducto = sc.nextInt();
                                 IO.println("ID Proveedor:");
